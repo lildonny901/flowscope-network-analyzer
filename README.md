@@ -15,7 +15,8 @@
 - **Tracers.** Continuous multi-hop tracing with per-hop ASN and owner.
 - **Threats.** Network-level detection of exposed services, scans and suspicious flows, with optional ClamAV scans through the agent.
 - **Routers.** Inventory and guarded management (Cisco SSH, UPnP IGD, SNMP read) with plan, explicit confirmation, backup, rollback and audit log. Nothing changes automatically.
-- **Data Tools and Data Explorer.** Ping, traceroute, DNS, TCP port check, HTTP/TLS check, CIDR, MAC vendor and ASN lookups; sortable tables with CSV/JSON export.
+- **Wireless (Kismet-style).** Access points (SSID including hidden networks, BSSID, vendor, channel and band, encryption, signal over time, client count), Wi-Fi clients (randomized-MAC flag, vendor, signal, associated AP, first and last seen, probe requests, data counters) and Bluetooth / BLE devices. Alerts for evil-twin / rogue APs, deauthentication and disassociation floods, new unknown devices and probe-heavy clients, with MITRE ATT&CK mapping and acknowledge / dismiss workflow. Data comes from the FlowScope Wireless Sensor on a Linux laptop (monitor mode, or managed-mode iw / nmcli scans plus a BLE scan); only metadata is sent, never payloads.
+- **Toolkit and Data Explorer.** Ping, traceroute, DNS (any record type or ALL), whois / ASN, subnet calculator, MAC vendor, TCP port check and Wake-on-LAN (both ask for confirmation), TLS certificate inspector, HTTP headers, banner grab, bandwidth test, and hash / base64 / URL encode-decode; server-side rate limiting; sortable tables with CSV/JSON export.
 - **TriKey Live.** Metadata-only view of packets crossing a TriKey relay: layer breakdown, frame layout, counters and latency. No payload is ever stored or shown.
 
 ![Device map](screenshots/map.png)
@@ -23,6 +24,9 @@
 ![Issues](screenshots/issues.png)
 ![Traffic](screenshots/traffic.png)
 ![Threats](screenshots/threats.png)
+![Wireless access points](screenshots/wireless.png)
+![Wireless alerts](screenshots/wireless-alerts.png)
+![Toolkit](screenshots/toolkit.png)
 
 ## Install (Linux, no sudo)
 
@@ -34,7 +38,7 @@ Requirements: Python 3.9+, ping, iproute2 (ss), dig; optional mtr, tracepath, ta
 ./install.sh --uninstall
 ~~~
 
-Publish it privately on your tailnet with tailscale serve (HTTPS). Install the FlowScope Agent on other machines with agent/install-agent.sh or agent/install-agent.ps1 for per-device process and performance data. A native desktop client is available in the companion repository flowscope-desktop.
+Publish it privately on your tailnet with tailscale serve (HTTPS). Add a wireless sensor from Wireless > Sensors (see agent/README-wireless-sensor.md). Install the FlowScope Agent on other machines with agent/install-agent.sh or agent/install-agent.ps1 for per-device process and performance data. A native desktop client is available in the companion repository flowscope-desktop.
 
 Screenshots in this repository were captured against a seeded test network with placeholder names and addresses.
 
