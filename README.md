@@ -1,8 +1,12 @@
-# FlowScope Network Analyzer
+# FlowScope Network Analyzer 1.5.0
 
 **See exactly how data flows through your network.** FlowScope maps every device on your LAN and tailnet, shows hop by hop how traffic leaves your network (including every NAT layer), watches live flows in real time, and ranks problems per device with a suggested fix. It runs entirely user-local with no root, as a small Python service with a web UI.
 
 ![Overview](screenshots/dashboard.png)
+
+## What's new in 1.5.0
+
+- **App Events tab.** Shows the metadata-only security events written by Bulwark Endpoint Security, NetSim Lab 8.2, TriKey Vault 1.10 and Donny AI 3.3 on the same machine, with filters by app, severity and text. Also available from the API at `/api/app-events`. Passwords, keys, file paths, chat text and full commands are never part of these events.
 
 ## Features
 
