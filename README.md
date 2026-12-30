@@ -1,58 +1,97 @@
-# FlowScope Network Analyzer 1.5.0
+# FlowScope 2.0.0 — Offline + Networks
 
-**See exactly how data flows through your network.** FlowScope maps every device on your LAN and tailnet, shows hop by hop how traffic leaves your network (including every NAT layer), watches live flows in real time, and ranks problems per device with a suggested fix. It runs entirely user-local with no root, as a small Python service with a web UI.
+FlowScope finds the devices on your network and shows how data flows between them. It runs entirely on your own computer, at **http://127.0.0.1:8451/**. After you install it, **you don't need the internet or Tailscale** to use it.
 
-![Overview](screenshots/dashboard.png)
+This edition is for **Linux**: Kali, Debian, Ubuntu and other systems that use apt.
 
-## What's new in 1.5.0
+## What FlowScope does
 
-- **App Events tab.** Shows the metadata-only security events written by Bulwark Endpoint Security, NetSim Lab 8.2, TriKey Vault 1.10 and Donny AI 3.3 on the same machine, with filters by app, severity and text. Also available from the API at `/api/app-events`. Passwords, keys, file paths, chat text and full commands are never part of these events.
+- Finds computers, phones, printers, routers and other devices on the networks you choose.
+- Shows those devices in a list and on an interactive device map.
+- Optionally checks 12 common ports to show which services are open on each device.
+- Displays local traffic and helps you find connection problems.
 
-## Features
+## Install the easy way
 
-- **Overview.** Live KPI tiles and charts over Server-Sent Events: issues by severity, interface throughput, latency, jitter, packet loss, DNS response times, top talkers, protocol and port mix.
-- **Device Map.** Interactive topology with devices grouped behind their router and NAT layer, Tailscale peers drawn as tunnels, and a **live trace** mode that animates every active flow along its path. Drag, lock, auto-layout and group devices into zones.
-- **Data Path.** Hop-by-hop MTR stats from the server to the internet with RTT and loss per hop, NAT badges and a plain-language guide to each layer.
-- **Issues and spikes.** Offline devices, loss, latency, jitter, DNS failures, lost services, IP and MAC changes, triple NAT, subnet overlap, DERP relaying, traffic spikes against a learned baseline, each with a suggested fix.
-- **Devices.** Fingerprinting (IEEE OUI vendor, services, hostname), uptime and latency history, per-device Task Manager with the FlowScope Agent, right-click actions (ping, traceroute, port check, rename, trust, watch, Wake-on-LAN with confirmation).
-- **Traffic and Analysis.** Per-host and per-port traffic, protocol mix, top talkers, conversation matrix, DNS log, flow search and PCAP export. Optional packet capture.
-- **Tracers.** Continuous multi-hop tracing with per-hop ASN and owner.
-- **Threats.** Network-level detection of exposed services, scans and suspicious flows, with optional ClamAV scans through the agent.
-- **Routers.** Inventory and guarded management (Cisco SSH, UPnP IGD, SNMP read) with plan, explicit confirmation, backup, rollback and audit log. Nothing changes automatically.
-- **Wireless (Kismet-style).** Access points (SSID including hidden networks, BSSID, vendor, channel and band, encryption, signal over time, client count), Wi-Fi clients (randomized-MAC flag, vendor, signal, associated AP, first and last seen, probe requests, data counters) and Bluetooth / BLE devices. Alerts for evil-twin / rogue APs, deauthentication and disassociation floods, new unknown devices and probe-heavy clients, with MITRE ATT&CK mapping and acknowledge / dismiss workflow. Data comes from the FlowScope Wireless Sensor on a Linux laptop (monitor mode, or managed-mode iw / nmcli scans plus a BLE scan); only metadata is sent, never payloads.
-- **Toolkit and Data Explorer.** Ping, traceroute, DNS (any record type or ALL), whois / ASN, subnet calculator, MAC vendor, TCP port check and Wake-on-LAN (both ask for confirmation), TLS certificate inspector, HTTP headers, banner grab, bandwidth test, and hash / base64 / URL encode-decode; server-side rate limiting; sortable tables with CSV/JSON export.
-- **TriKey Live.** Metadata-only view of packets crossing a TriKey relay: layer breakdown, frame layout, counters and latency. No payload is ever stored or shown.
+1. Close FlowScope if you already have it open.
+2. Open **Terminal**.
+3. Copy and paste this command and press **Enter**:
 
-![Device map](screenshots/map.png)
-![Data path](screenshots/path.png)
-![Issues](screenshots/issues.png)
-![Traffic](screenshots/traffic.png)
-![Threats](screenshots/threats.png)
-![Wireless access points](screenshots/wireless.png)
-![Wireless alerts](screenshots/wireless-alerts.png)
-![Toolkit](screenshots/toolkit.png)
+       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/FlowScope/releases/download/v2.0.0/install.sh && bash /tmp/flowscope-install.sh
 
-## Install (Linux, no sudo)
+4. If asked, type your computer password and press **Enter**. You won't see the letters while typing; this is normal.
+5. When it says **FlowScope 2.0.0 is installed**, open your app menu, search for **FlowScope**, and click it. If you have a Desktop folder, the installer also adds a FlowScope shortcut there.
 
-Requirements: Python 3.9+, ping, iproute2 (ss), dig; optional mtr, tracepath, tailscale.
+Installing can download needed packages. Once it is installed, the app works offline.
 
-~~~bash
-./install.sh            # installs and starts a systemd --user service on 127.0.0.1:8113
-./install.sh --run      # or run in the foreground
-./install.sh --uninstall
-~~~
+## Install from the downloaded ZIP
 
-Publish it privately on your tailnet with tailscale serve (HTTPS). Add a wireless sensor from Wireless > Sensors (see agent/README-wireless-sensor.md). Install the FlowScope Agent on other machines with agent/install-agent.sh or agent/install-agent.ps1 for per-device process and performance data. A native desktop client is available in the companion repository flowscope-desktop.
+1. Download **[FlowScope-Offline-2.0.0.zip](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.0.0/FlowScope-Offline-2.0.0.zip)**.
+2. Open Terminal and run:
 
-Screenshots in this repository were captured against a seeded test network with placeholder names and addresses.
+       cd ~/Downloads
+       unzip FlowScope-Offline-2.0.0.zip
+       cd FlowScope
+       bash install.sh
 
-## Source code
+   You can also right-click the ZIP file in your file manager, choose **Extract Here**, then right-click inside the extracted **FlowScope** folder and choose **Open Terminal Here**.
+3. Open **FlowScope** from your app menu.
 
-The source code in this repository is encrypted with [git-crypt](https://github.com/AGWA/git-crypt) so it cannot be copied or misused.
-The README, documentation, screenshots and user-facing install scripts stay readable.
-Access to the source is available on request: open an issue or contact the repository owner [@lildonny901](https://github.com/lildonny901).
-Once you have a key file: `git clone <repo-url> && cd <repo> && git-crypt unlock /path/to/key`.
+The installer adds any missing packages (**python3**, **python3-gi**, **gir1.2-gtk-3.0**, **gir1.2-webkit2-4.1**, **iproute2**, **iputils-ping**), installs FlowScope for your user only, and creates the app menu entry. Don't run the installer itself with **sudo**.
+
+## Use the Networks tab
+
+The first time you open FlowScope, it asks **"Which networks should FlowScope scan?"** Nothing is scanned until you save your choice.
+
+1. Tick the connections you want to scan:
+   - **Local:** your Ethernet or Wi-Fi network. These are ticked to start with.
+   - **VPN:** connected VPN networks, such as WireGuard. These are off until you tick them.
+   - **Tailscale:** the devices in your own Tailscale network, with their names when available. These are off until you tick them.
+2. Press **Save selection**.
+3. Click **Scan selected networks** to look for devices, or **Scan + light port check** to also check common ports.
+
+Open the **Networks** tab in the main menu at any time to change your selection. FlowScope remembers your choice and automatically scans the selected networks every 10 minutes. Each result says which network and connection the device was found on.
+
+To finish, close the FlowScope window. This also stops the built-in server.
+
+## Safety
+
+**FlowScope scans only the networks your computer is connected to and that you selected. It never scans the internet.** It refuses public internet addresses and addresses outside your selected networks. Internet lookups, such as whois and threat-feed downloads, are turned off.
+
+- A single sweep covers at most 1,024 addresses on a network; larger networks are limited automatically.
+- Tailscale discovery checks only known devices in your tailnet.
+- Only scan networks that you own or have permission to check.
+- The app's server listens only on your own computer (127.0.0.1), so other devices can't open it.
+
+## Update
+
+Close FlowScope and repeat the install steps with the newer version. Your saved history and network choices are kept.
+
+## Uninstall
+
+Close FlowScope, open Terminal and run:
+
+    bash ~/.local/share/flowscope-app/uninstall.sh
+
+This removes the app, its menu entry and its Desktop shortcut. It keeps your saved history and settings in case you install FlowScope again.
+
+To remove your saved history and settings too, run this before removing the app, or later from the unzipped **FlowScope** folder:
+
+    bash uninstall.sh --purge
+
+System packages installed for FlowScope are left in place because other programs may use them.
+
+## If something goes wrong
+
+- **The installer says it can't find a file:** unzip the whole download, open Terminal inside the **FlowScope** folder, and run **bash install.sh** again.
+- **unzip: command not found:** install it with **sudo apt-get install unzip**, or use the easy install command above.
+- **The Desktop shortcut doesn't open:** use the app menu, or right-click the shortcut and choose **Allow Launching**. From Terminal, run **~/.local/bin/flowscope**.
+- **The browser says "This site can't provide a secure connection":** open FlowScope from its app menu. If your browser changes the address to HTTPS, add **http://127.0.0.1:8451/** as an exception in that browser.
+- **FlowScope opens an old server saved from a previous version:** close it and run **~/.local/bin/flowscope --use-local**, then open FlowScope again.
+- **FlowScope says it can't reach its server:** another program may be using port 8451. Close that program and try again.
+- **A VPN or Tailscale network is missing:** connect to it, then reopen the **Networks** tab.
+- **Need more details:** the log is in **~/.local/share/flowscope-app/run/server.log**. Check whether the server is running with **~/.local/bin/flowscope --server-status**.
 
 ## License
 
-Copyright (c) 2026 Buford. All rights reserved. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
