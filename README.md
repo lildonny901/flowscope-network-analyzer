@@ -1,4 +1,4 @@
-# FlowScope 2.1.1 — Network Tools + Windows
+# FlowScope 2.1.2 — Network Tools + Windows
 
 FlowScope finds the devices on your network and shows how data flows between them. It runs entirely on your own computer, at **http://127.0.0.1:8451/**. After you install it, **you don't need the internet or Tailscale** to use it.
 
@@ -8,9 +8,15 @@ Version 2.1.0 adds **real network tools** for every device FlowScope finds, and 
 
 | System | Download |
 | --- | --- |
-| Linux (Kali, Debian, Ubuntu) | [FlowScope-2.1.1-public.zip](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.1/FlowScope-2.1.1-public.zip) and [install.sh](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.1/install.sh) |
-| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.1.1-public.zip](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.1/FlowScope-Windows-2.1.1-public.zip) and [install.ps1](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.1/install.ps1) |
-| Checksums | [SHA256SUMS](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.1/SHA256SUMS) |
+| Linux (Kali, Debian, Ubuntu) | [FlowScope-2.1.2-public.zip](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.2/FlowScope-2.1.2-public.zip) and [install.sh](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.2/install.sh) |
+| Windows 10 and 11 (64-bit) | [FlowScope-Windows-2.1.2-public.zip](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.2/FlowScope-Windows-2.1.2-public.zip) and [install.ps1](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.2/install.ps1) |
+| Checksums | [SHA256SUMS](https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.2/SHA256SUMS) |
+
+## What's new in 2.1.2
+
+- Every tab now uses the full width of the screen. Wide screens show related panels side by side.
+- The layout adapts to phones and tablets, with a compact menu, larger touch controls, and pinch, pan and tap controls on the Device Map.
+- FlowScope can be added to the Home Screen on iPhone, iPad and Android when opened through HTTPS (or on the computer itself through localhost).
 
 ## What's new in 2.1.1
 
@@ -34,18 +40,18 @@ Version 2.1.0 adds **real network tools** for every device FlowScope finds, and 
 2. Open **Terminal**.
 3. Copy and paste this command and press **Enter**:
 
-       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.1/install.sh && bash /tmp/flowscope-install.sh
+       curl -fsSLo /tmp/flowscope-install.sh https://github.com/lildonny901/flowscope-network-analyzer/releases/download/v2.1.2/install.sh && bash /tmp/flowscope-install.sh
 
 4. If asked, type your computer password and press **Enter**. You won't see the letters while typing; this is normal.
-5. When it says **FlowScope 2.1.1 is installed**, open your app menu, search for **FlowScope**, and click it.
+5. When it says **FlowScope 2.1.2 is installed**, open your app menu, search for **FlowScope**, and click it.
 
 ### From the downloaded ZIP
 
-1. Download **FlowScope-2.1.1-public.zip**.
+1. Download **FlowScope-2.1.2-public.zip**.
 2. Open Terminal and run:
 
        cd ~/Downloads
-       unzip FlowScope-2.1.1-public.zip
+       unzip FlowScope-2.1.2-public.zip
        cd FlowScope
        bash install.sh
 
@@ -59,7 +65,7 @@ For the network tools, install the real programs if they are missing:
 
 ## Install on Windows
 
-1. Download **FlowScope-Windows-2.1.1-public.zip**.
+1. Download **FlowScope-Windows-2.1.2-public.zip**.
 2. Right-click the ZIP file and choose **Extract All...**, then click **Extract**.
 3. Open the extracted folder and double-click **install.bat**.
    If Windows asks, allow PowerShell to run it. It installs FlowScope for your user only, so no administrator is needed.
@@ -113,6 +119,17 @@ Open the tools from the **Device network tools** panel in **Toolkit**, or press 
 - Tailscale discovery checks only known devices in your tailnet.
 - Only scan networks that you own or have permission to check.
 - The app's server listens only on your own computer (127.0.0.1), so other devices can't open it.
+
+## Use FlowScope on a phone or tablet
+
+FlowScope's layout adjusts automatically to smaller screens. Tap **Menu** at the top to switch between pages. On the Device Map, pinch to zoom, drag to move around, tap a device to see its details, or press and hold a device for more actions.
+
+If you have an HTTPS address for your FlowScope server, you can add it to your Home Screen:
+
+- **iPhone or iPad:** open that address in Safari, tap **Share**, then **Add to Home Screen**, then **Add**.
+- **Android:** open that address in Chrome and tap **Install FlowScope**, or open the Chrome menu and choose **Add to Home screen** or **Install app**.
+
+The default installation still listens only on the computer where FlowScope is installed. Installing FlowScope does not open it to other devices or change your firewall. Only the app's interface files are saved for offline use; live network data always comes from your FlowScope server.
 
 ## Update
 
